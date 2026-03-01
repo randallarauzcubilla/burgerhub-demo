@@ -1,0 +1,351 @@
+/* ===========================
+   VARIABLES Y RESET
+=========================== */
+:root {
+  --rojo: #e63946;
+  --amarillo: #f4a261;
+  --oscuro: #1a1a2e;
+  --fondo: #f8f4ef;
+  --tarjeta: #ffffff;
+  --texto: #222;
+  --gris: #777;
+  --radio: 16px;
+  --sombra: 0 4px 20px rgba(0,0,0,0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.header {
+  background: var(--oscuro);
+  color: white;
+  padding: 28px 32px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 180px; height: 180px;
+  background: var(--rojo);
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; right: -30px;
+  width: 200px; height: 200px;
+  background: var(--amarillo);
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  color: var(--amarillo);
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* ===========================
+   CATEGORÍAS
+=========================== */
+.categorias {
+  display: flex;
+  gap: 10px;
+  padding: 20px 24px;
+  overflow-x: auto;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cat-btn {
+  padding: 10px 20px;
+  border: 2px solid #eee;
+  border-radius: 50px;
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  color: var(--gris);
+}
+
+.cat-btn:hover {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.cat-btn.active {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ===========================
+   GRID DE MENÚ
+=========================== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 28px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===========================
+   TARJETA DE PRODUCTO
+=========================== */
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeIn 0.4s ease both;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tarjeta-emoji {
+  font-size: 5rem;
+  text-align: center;
+  padding: 28px 0 16px;
+  background: linear-gradient(135deg, #fff9f0, #fff3e0);
+  line-height: 1;
+}
+
+.tarjeta-info {
+  padding: 16px 18px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-nombre {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+
+.tarjeta-desc {
+  font-size: 0.82rem;
+  color: var(--gris);
+  flex: 1;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.tarjeta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tarjeta-precio {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--rojo);
+}
+
+.btn-agregar {
+  background: var(--rojo);
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-agregar:hover {
+  background: #c0392b;
+}
+
+.btn-agregar:active {
+  transform: scale(0.95);
+}
+
+/* ===========================
+   CARRITO
+=========================== */
+.btn-carrito-flotante {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--rojo);
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(230,57,70,0.4);
+  z-index: 100;
+  transition: transform 0.2s;
+}
+
+.btn-carrito-flotante:hover {
+  transform: scale(1.07);
+}
+
+.carrito {
+  position: fixed;
+  bottom: 0; right: 0;
+  width: 340px;
+  max-height: 70vh;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.15);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.carrito.abierto {
+  transform: translateY(0);
+}
+
+.carrito-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.cerrar-carrito {
+  background: #eee;
+  border: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrito-lista {
+  list-style: none;
+  overflow-y: auto;
+  padding: 12px 20px;
+  flex: 1;
+}
+
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+
+.carrito-item span:last-child {
+  font-weight: 700;
+  color: var(--rojo);
+}
+
+.carrito-total {
+  padding: 14px 20px;
+  text-align: right;
+  font-size: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.carrito-total strong {
+  font-size: 1.3rem;
+  color: var(--rojo);
+}
+
+.btn-pedir {
+  margin: 0 20px 20px;
+  padding: 14px;
+  background: var(--oscuro);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-pedir:hover {
+  background: var(--rojo);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .tarjeta-emoji {
+    font-size: 3.5rem;
+    padding: 20px 0 12px;
+  }
+
+  .carrito {
+    width: 100%;
+  }
+}

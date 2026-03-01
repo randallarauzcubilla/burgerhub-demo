@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BurgerHub — Menú Digital</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">🍔 BurgerHub</div>
+      <p class="tagline">Rápido, rico y sin vueltas</p>
+    </div>
+  </header>
+
+  <!-- CATEGORÍAS -->
+  <nav class="categorias">
+    <button class="cat-btn active" data-cat="todos">Todos</button>
+    <button class="cat-btn" data-cat="hamburguesas">🍔 Hamburguesas</button>
+    <button class="cat-btn" data-cat="papas">🍟 Papas</button>
+    <button class="cat-btn" data-cat="bebidas">🥤 Bebidas</button>
+    <button class="cat-btn" data-cat="postres">🍦 Postres</button>
+  </nav>
+
+  <!-- MENÚ GRID -->
+  <main class="menu-grid" id="menuGrid"></main>
+
+  <!-- CARRITO FLOTANTE -->
+  <div class="carrito" id="carrito">
+    <div class="carrito-header">
+      <span>🛒 Tu pedido</span>
+      <button class="cerrar-carrito" id="cerrarCarrito">✕</button>
+    </div>
+    <ul class="carrito-lista" id="carritoLista"></ul>
+    <div class="carrito-total">
+      Total: <strong id="carritoTotal">$0.00</strong>
+    </div>
+    <button class="btn-pedir">Hacer pedido</button>
+  </div>
+
+  <!-- BOTÓN CARRITO FLOTANTE -->
+  <button class="btn-carrito-flotante" id="btnCarrito">
+    🛒 <span id="carritoCount">0</span>
+  </button>
+
+      <!-- SUPABASE LIBRERÍA -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONFIGURACIÓN -->
+    <script src="supabase.js"></script>
+
+    <!-- TU LÓGICA -->
+    <script src="js/app.js"></script>
+</body>
+</html>
